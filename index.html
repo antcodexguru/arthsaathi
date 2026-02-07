@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthSaathi - Financial Companion</title>
+    <meta name="description" content="Gamified financial literacy for everyone">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <div id="app">
+        <!-- Notification Area -->
+        <div id="notification-area"></div>
+
+        <!-- Auth View -->
+        <section id="auth-view" class="view active">
+            <div class="auth-container">
+                <div class="logo-area">
+                    <h1>ArthSaathi 🤝</h1>
+                    <p>Your Journey to Financial Freedom</p>
+                </div>
+                
+                <div class="auth-forms">
+                    <!-- Login Form -->
+                    <form id="login-form">
+                        <h2>Login</h2>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn primary">Start Journey</button>
+                        <p class="switch-auth">New here? <a href="#" id="show-register">Create Account</a></p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="register-form" class="hidden">
+                        <h2>Create Account</h2>
+                        <input type="text" id="reg-username" placeholder="Username" required>
+                        <input type="password" id="reg-password" placeholder="Password" required>
+                        <input type="text" id="reg-display-name" placeholder="Display Name" required>
+                        
+                        <label>Who are you?</label>
+                        <div class="user-group-select">
+                            <label class="group-option">
+                                <input type="radio" name="user-group" value="farmer" required>
+                                <span class="group-card">👨‍🌾 Farmer</span>
+                            </label>
+                            <label class="group-option">
+                                <input type="radio" name="user-group" value="woman">
+                                <span class="group-card">👩 Woman</span>
+                            </label>
+                            <label class="group-option">
+                                <input type="radio" name="user-group" value="student">
+                                <span class="group-card">🎓 Student</span>
+                            </label>
+                            <label class="group-option">
+                                <input type="radio" name="user-group" value="young_adult">
+                                <span class="group-card">💼 Young Adult</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn primary">Join Now</button>
+                        <p class="switch-auth">Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view hidden">
+            <header>
+                <div class="profile-summary">
+                    <div class="avatar">👤</div>
+                    <div class="info">
+                        <h3 id="user-name">User</h3>
+                        <span id="user-level" class="badge">Level 1</span>
+                    </div>
+                </div>
+                <div class="resources">
+                    <span class="res-item">💰 <span id="coin-balance">0</span></span>
+                    <span class="res-item">🔥 <span id="streak-count">0</span></span>
+                </div>
+            </header>
+
+            <main>
+                <div class="financial-health-card">
+                    <h3>Financial Health</h3>
+                    <div class="health-bar-container">
+                        <div id="health-bar" class="health-bar" style="width: 50%"></div>
+                    </div>
+                    <p id="health-text">Stable</p>
+                </div>
+
+                <div class="action-grid">
+                    <button class="action-card" id="btn-continue-journey">
+                        <span class="icon">🚀</span>
+                        <span>Continue Journey</span>
+                    </button>
+                    <button class="action-card" id="btn-view-stats">
+                        <span class="icon">📊</span>
+                        <span>My Stats</span>
+                    </button>
+                    <button class="action-card" id="btn-achievements">
+                        <span class="icon">🏆</span>
+                        <span>Achievements</span>
+                    </button>
+                </div>
+
+                <div class="daily-tip">
+                    <h4>💡 Daily Tip</h4>
+                    <p>Small savings today create big safety nets tomorrow.</p>
+                </div>
+            </main>
+        </section>
+
+        <!-- Scenario View -->
+        <section id="scenario-view" class="view hidden">
+            <div class="scenario-header">
+                <button id="btn-back-dashboard" class="btn icon-only">←</button>
+                <div class="progress-indicator">
+                    <span id="chapter-title">Chapter 1</span>
+                    <div class="progress-dots" id="scenario-progress"></div>
+                </div>
+                <button id="btn-voice-toggle" class="btn icon-only">🔊</button>
+            </div>
+
+            <div class="scenario-container">
+                <div class="narrative-card">
+                    <div class="narrative-icon" id="scenario-icon">🌱</div>
+                    <p id="scenario-text">Loading...</p>
+                </div>
+
+                <div class="choices-container" id="choices-list">
+                    <!-- Choices injected via JS -->
+                </div>
+            </div>
+
+            <!-- Feedback Overlay -->
+            <div id="feedback-overlay" class="overlay hidden">
+                <div class="feedback-card">
+                    <div class="feedback-icon" id="feedback-icon">🌟</div>
+                    <h3 id="feedback-title">Result</h3>
+                    <p id="feedback-message">Consequence...</p>
+                    <div class="xp-gain">+20 XP</div>
+                    <button id="btn-next-scenario" class="btn primary">Next</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
